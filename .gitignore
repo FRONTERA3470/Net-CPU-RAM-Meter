@@ -1,0 +1,8 @@
+# Build artifacts
+*.dll
+*.exe
+dist/
+*.log
+*.reg
+bin/
+obj/
