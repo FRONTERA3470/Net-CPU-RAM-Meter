@@ -1,6 +1,6 @@
 ; Net & CPU/RAM Monitor - Native Windows 10 DeskBand Installer (Inno Setup 6)
 #define MyAppName "Net & CPU/RAM Monitor (Taskbar)"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "NetCpuRamDeskBand"
 #define RegAsmPath "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe"
 

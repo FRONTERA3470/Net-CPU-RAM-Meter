@@ -8,11 +8,16 @@ namespace NetCpuRamDeskBand
 {
     [ComVisible(true)]
     [Guid(ComGuids.DeskBandClsidString)]
+    [ProgId("NetCpuRamDeskBand.Monitor")]
     [ClassInterface(ClassInterfaceType.None)]
     public class NetCpuRamDeskBand :
+        IOleWindow,
+        IDockingWindow,
+        IDeskBand,
         IDeskBand2,
         IObjectWithSite,
         IInputObject,
+        IPersist,
         IPersistStream,
         IContextMenu
     {

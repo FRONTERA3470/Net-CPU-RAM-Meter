@@ -93,9 +93,32 @@ namespace DeskBandStressTest
             Application.DoEvents();
             var mockSite = new MockSite(host.Handle);
 
-            // 1. COM Contract Tests
-            Console.WriteLine("\n[1] COM Contract & DeskBand2 Interface Tests");
+            // 1. COM Contract & QueryInterface Tests (exact calls Windows 10 Explorer makes!)
+            Console.WriteLine("\n[1] COM Contract, QueryInterface & DeskBand2 Tests");
             var band = new NetCpuRamDeskBand.NetCpuRamDeskBand();
+
+            IntPtr pUnk = Marshal.GetIUnknownForObject(band);
+            string[] requiredIfaces = {
+                "00000114-0000-0000-C000-000000000046|IOleWindow",
+                "012DD920-7B26-11D0-8CA9-00A0C92DBFE8|IDockingWindow",
+                "EB0FE172-1A3A-11D0-89B3-00A0C90A90AC|IDeskBand",
+                "79D16DE4-ABEE-4021-8D9D-9169B261D657|IDeskBand2",
+                "FC4801A3-2BA9-11CF-A229-00AA003D7352|IObjectWithSite",
+                "68284FAA-6A48-11D0-8C78-00C04FD918B4|IInputObject",
+                "0000010C-0000-0000-C000-000000000046|IPersist",
+                "00000109-0000-0000-C000-000000000046|IPersistStream",
+                "000214E4-0000-0000-C000-000000000046|IContextMenu"
+            };
+            foreach (var entry in requiredIfaces)
+            {
+                var parts = entry.Split('|');
+                Guid ig = new Guid(parts[0]);
+                IntPtr ppv;
+                int qiHr = Marshal.QueryInterface(pUnk, ref ig, out ppv);
+                Check("QI " + parts[1], qiHr == 0, "HR=0x" + qiHr.ToString("X8"));
+                if (qiHr == 0) Marshal.Release(ppv);
+            }
+            Marshal.Release(pUnk);
 
             Guid clsid;
             Check("IPersist.GetClassID", band.GetClassID(out clsid) == 0 && clsid == ComGuids.DeskBandClsid, clsid.ToString());
